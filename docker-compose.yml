@@ -1,0 +1,31 @@
+# ======================================================================
+# docker-compose.yml — Menjalankan Jenkins secara lokal
+#
+# Cara pakai:
+#   1. Install Docker & Docker Compose
+#   2. Jalankan: docker compose up -d
+#   3. Buka browser: http://localhost:8080
+#   4. Ambil password awal:
+#        docker exec jenkins-sqa-usti cat /var/jenkins_home/secrets/initialAdminPassword
+#   5. Ikuti wizard setup, install plugin "Git" dan "Pipeline"
+#   6. Buat Job baru -> Pipeline -> arahkan ke repo berisi Jenkinsfile
+# ======================================================================
+
+version: '3.8'
+
+services:
+  jenkins:
+    image: jenkins/jenkins:lts
+    container_name: jenkins-sqa-usti
+    restart: unless-stopped
+    ports:
+      - "8080:8080"    # Jenkins Web UI
+      - "50000:50000"  # Port untuk Jenkins agent (jika ada)
+    volumes:
+      - jenkins_home:/var/jenkins_home
+    environment:
+      - JAVA_OPTS=-Djenkins.install.runSetupWizard=true
+
+volumes:
+  jenkins_home:
+    driver: local

@@ -1,0 +1,63 @@
+{
+  "board_name": "SQA - Mahasiswa Baru USTI",
+  "lists": [
+    {
+      "name": "1. Backlog / Persiapan",
+      "cards": [
+        {
+          "name": "Siapkan environment & deploy aplikasi",
+          "desc": "Jalankan aplikasi mahasiswa_baru_usti2.php dengan: php -S localhost:8080. Pastikan form entri data & tombol SAVE dapat diakses."
+        },
+        {
+          "name": "Siapkan tools pendukung",
+          "desc": "Pastikan PHP CLI, Jenkins (via docker-compose.yml), dan akses Trello sudah tersedia sebelum pengujian dimulai."
+        }
+      ]
+    },
+    {
+      "name": "2. To Test",
+      "cards": [
+        {
+          "name": "Black Box - Skenario 1: Entri Karakter (Enter)",
+          "desc": "Input nama berupa huruf (contoh: Ahmad), tekan Enter.\nHasil diharapkan: BERHASIL, teks hijau (#059669), pesan 'Data karakter berhasil diterima dan disimpan.'"
+        },
+        {
+          "name": "Black Box - Skenario 2: Entri Number (Enter)",
+          "desc": "Input berupa angka (contoh: 12345), tekan Enter.\nHasil diharapkan: BERHASIL, teks biru (#2563EB), pesan 'Data number berhasil diterima dan disimpan.'"
+        },
+        {
+          "name": "Black Box - Skenario 3: Entri Karakter+Number (Klik SAVE)",
+          "desc": "Input kombinasi huruf+angka (contoh: Budi123), klik tombol SAVE.\nHasil diharapkan: BERHASIL, teks ungu (#7C3AED), pesan 'Data kombinasi karakter + number berhasil diterima dan disimpan.'"
+        },
+        {
+          "name": "Black Box - Skenario 4: Tanpa Entri Data / Kosong (Klik SAVE)",
+          "desc": "Kosongkan field nama, klik tombol SAVE.\nHasil diharapkan: GAGAL, teks merah (#DC2626), pesan 'Validasi gagal! Nama mahasiswa tidak boleh kosong.'"
+        },
+        {
+          "name": "White Box - Branch Coverage deteksiInput()",
+          "desc": "Jalankan: php test_whitebox.php. Pastikan ke-4 branch (kosong, huruf, angka, kombinasi) lulus dengan branch coverage 4/4 (100%)."
+        },
+        {
+          "name": "CI/CD - Jenkins Pipeline Build & Deploy",
+          "desc": "Jalankan pipeline Jenkinsfile: Checkout -> Lint PHP -> White Box Test -> Approval Black Box -> Deploy. Screenshot console output tiap stage."
+        }
+      ]
+    },
+    {
+      "name": "3. Testing In Progress",
+      "cards": []
+    },
+    {
+      "name": "4. Passed",
+      "cards": []
+    },
+    {
+      "name": "5. Failed",
+      "cards": []
+    },
+    {
+      "name": "6. Done / Terdokumentasi (siap masuk laporan)",
+      "cards": []
+    }
+  ]
+}
